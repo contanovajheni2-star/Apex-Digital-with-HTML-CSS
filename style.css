@@ -1,0 +1,182 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+.banner {
+    width: 100%;
+    height: 100vh;
+    position: relative; /* Necessário para o vídeo se basear nele */
+    overflow: hidden;    /* Esconde o que sobrar do vídeo para não criar barra de rolagem */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-fundo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Isso faz o vídeo cobrir tudo sem esticar, igual ao background-size: cover */
+    z-index: -1;        /* Garante que o vídeo fique atrás do texto */
+}
+
+.conteudo {
+    color: white;
+    text-align: center;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* O '0.5' controla a escuridão (0.1 claro até 0.9 escuro) */
+    z-index: 0; /* Fica acima do vídeo (-1) e abaixo do conteúdo (1) */
+}
+
+/* Garante que o conteúdo fique por cima de tudo */
+.conteudo {
+    position: relative;
+    z-index: 1; 
+    color: white;
+}
+
+.navbar {
+    width: 100%;
+    /* O primeiro valor (20px) é o espaço no topo/fundo */
+    /* O segundo valor (8%) cria a margem lateral que você vê em sites profissionais */
+    padding:0 20px; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Empurra logo pra um lado e menu pro outro */
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.logo {
+    width: 120px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 10px rgba(160, 32, 240, 0.8)) 
+            drop-shadow(0 0 20px rgba(160, 32, 240, 0.4));
+            
+    transition: 0.5s;
+}
+
+.logo:hover {
+    /* Aumenta o brilho quando passa o mouse */
+    filter: drop-shadow(0 0 15px rgba(160, 32, 240, 1)) 
+            drop-shadow(0 0 30px rgba(160, 32, 240, 0.6));
+    transform: scale(1.02);
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+}
+
+.navbar ul li {
+    list-style: none;
+    display: inline-block;
+    margin: 0 20px;
+    position: relative;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600; /* Deixa a letra um pouco mais gordinha/visível */
+    letter-spacing: 1px; /* Espaçamento entre as letras das palavras */
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.navbar ul li::after{
+   content: '';
+   height: 3px;
+   width: 0;
+   background: #a020f0;
+   position: absolute;
+   left: 0;
+   bottom: -10;
+   transition: 0.5s;
+}
+
+.navbar ul li:hover::after{
+    width: 100%;
+}
+
+.content {
+    width: 100%;
+    position: absolute;
+    /* Faz a mágica de centralizar */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    
+    text-align: center; /* Centraliza as linhas de texto entre si */
+    color: white;
+    z-index: 5;
+}
+
+.content h1 {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 20px;
+    font-weight: 300;
+}
+
+button{
+    width: 200px;
+    padding: 15px 0;
+    text-align: center;
+    margin: 20px 10px;
+    border-radius: 25px;
+    font-weight: bold;
+    border: 2px solid #cb7bfc;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+span{
+    background: #cb7bfc;
+    height: 100%;
+    width: 0;
+    border-radius: 25px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+    transition: 0.5s;
+}
+
+button:hover span{
+    width: 100%;
+}
+
+button:hover{
+    border: none;
+}
+
+.navbar ul li a:hover {
+    color: #a020f0;
+}
+
+
+
+
